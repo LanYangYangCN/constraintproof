@@ -1,0 +1,19 @@
+{
+  "name": "constraintproof",
+  "version": "0.1.0",
+  "description": "Audit SQL schemas for constraints that do not actually constrain: soft-delete key shadowing, NULL-escape uniques, vacuous CHECKs. Static candidates, refuted by a real in-memory database.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.13.0" },
+  "bin": { "constraintproof": "./bin/constraintproof.mjs" },
+  "files": ["bin", "src", "README.md", "ARCHITECTURE.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test",
+    "sync": "node scripts/check-rules-sync.mjs",
+    "mutate": "node scripts/mutate.mjs",
+    "check:readme": "node scripts/check-readme-commands.mjs",
+    "demo": "node examples/demo.mjs"
+  },
+  "keywords": ["sql", "schema", "constraint", "soft-delete", "unique", "null", "audit", "sqlite", "linter"],
+  "exports": { ".": "./src/index.mjs" }
+}
